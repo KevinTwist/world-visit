@@ -1,0 +1,254 @@
+.explore-page {
+  --background: var(--app-background);
+}
+
+.explore-container {
+  width: 100%;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 6rem;
+}
+
+.explore-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.explore-header {
+  flex: 1;
+}
+
+.explore-header h2 {
+  margin: 0 0 0.25rem;
+  font-family: var(--app-font-family);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--app-text);
+  line-height: 2.5rem;
+}
+
+.explore-header p {
+  margin: 0;
+  font-family: var(--app-font-family);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.25px;
+  color: var(--app-text-muted);
+}
+
+.theme-toggle {
+  --color: var(--app-primary);
+  margin: 0;
+  padding: 0;
+}
+
+.theme-toggle ion-icon {
+  font-size: 1.5rem;
+}
+
+.search-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  max-width: 36rem;
+  background: rgba(49, 99, 66, 0.05);
+  border-radius: 0.75rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+  padding: 0 1rem;
+  height: 3.5rem;
+}
+
+.search-box:focus-within {
+  border-bottom-color: var(--app-primary);
+}
+
+.search-icon {
+  font-size: 1.4rem;
+  color: var(--app-text-muted);
+  margin-right: 0.75rem;
+  flex-shrink: 0;
+}
+
+.search-native {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--app-font-family);
+  font-size: 1rem;
+  color: var(--app-text);
+  padding: 0;
+}
+
+.search-native::placeholder {
+  color: var(--app-text-muted);
+  opacity: 0.5;
+}
+
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.25rem;
+  scroll-snap-type: x mandatory;
+}
+
+.chip {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--app-outline-soft);
+  background: var(--app-surface-low);
+  color: var(--app-text-muted);
+  font-family: var(--app-font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  scroll-snap-align: start;
+}
+
+.chip:hover {
+  background: var(--app-surface-soft);
+}
+
+.chip-active {
+  background: rgba(124, 87, 45, 0.2);
+  color: var(--app-chip-active-text);
+  border-color: transparent;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.country-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: var(--app-surface);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(226, 227, 224, 0.5);
+  box-shadow: 0 1px 3px var(--app-shadow-soft);
+  cursor: default;
+  transition: box-shadow 0.3s;
+}
+
+.country-card:hover {
+  box-shadow: 0 4px 12px var(--app-shadow-soft);
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.flag-wrapper {
+  width: 4rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--app-flag-outline);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+.flag-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-info h3 {
+  margin: 0;
+  font-family: var(--app-font-family);
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: var(--app-text);
+  transition: color 0.2s;
+}
+
+.card-info p {
+  margin: 0.125rem 0 0;
+  font-family: var(--app-font-family);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--app-text-muted);
+}
+
+.favorite-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: var(--app-outline);
+  border-radius: 50%;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favorite-btn:hover {
+  color: var(--app-favorite);
+  background: rgba(186, 26, 26, 0.1);
+}
+
+.favorite-btn:active {
+  transform: scale(0.9);
+}
+
+.favorite-btn ion-icon {
+  font-size: 1.5rem;
+}
+
+.favorite-btn.active {
+  color: var(--app-favorite);
+  background: rgba(186, 26, 26, 0.2);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  color: var(--app-outline);
+  margin-bottom: 1rem;
+}
+
+.empty-state p {
+  font-family: var(--app-font-family);
+  font-size: 1rem;
+  color: var(--app-text-muted);
+  margin: 0;
+}

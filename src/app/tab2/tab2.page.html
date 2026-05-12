@@ -1,0 +1,62 @@
+<ion-content class="favorites-page">
+
+  <div class="favorites-container">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Mis Favoritos</h1>
+        <p class="page-subtitle">Tus destinos guardados para futuras aventuras.</p>
+      </div>
+      <ion-button fill="clear" class="theme-toggle" (click)="toggleTheme()">
+        <ion-icon [name]="isDark ? 'sunny' : 'moon'"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="filters">
+      <button *ngFor="let f of filters" class="filter-chip" [class.active]="filter === f.value" (click)="setFilter(f.value)">
+        {{ f.label }}
+      </button>
+    </div>
+
+    <div class="cards-grid">
+      <article *ngFor="let item of filteredFavorites" class="country-card" (click)="viewDetails(item)">
+        <div class="card-image">
+          <img [src]="item.flag" [alt]="item.name" />
+          <div class="image-overlay"></div>
+          <button class="favorite-btn" (click)="toggleFavorite(item, $event)">
+            <ion-icon name="heart"></ion-icon>
+          </button>
+          <span class="type-badge">País</span>
+        </div>
+        <div class="card-body">
+          <div class="card-header-row">
+            <h3>{{ item.name }}</h3>
+            <div class="rating">
+              <ion-icon name="star"></ion-icon>
+              <span>4.9</span>
+            </div>
+          </div>
+          <p class="card-description">{{ item.facts[0] }}</p>
+          <button class="detail-btn" (click)="viewDetails(item)">Ver detalles</button>
+        </div>
+      </article>
+    </div>
+
+    <section class="empty-state" *ngIf="!favorites.length">
+      <div class="empty-icon-wrapper">
+        <div class="pulse-bg"></div>
+        <ion-icon name="explore" class="empty-icon"></ion-icon>
+        <div class="badge-favorite">
+          <ion-icon name="heart"></ion-icon>
+        </div>
+      </div>
+      <h2>Aún no tenés favoritos. ¡Explorá el mundo!</h2>
+      <p>Descubrí destinos increíbles y guárdalos acá tocando el ícono del corazón para planear tu próximo viaje con facilidad.</p>
+      <button class="search-btn" (click)="searchDestinations()">
+        Buscar destinos
+      </button>
+    </section>
+
+  </div>
+
+</ion-content>

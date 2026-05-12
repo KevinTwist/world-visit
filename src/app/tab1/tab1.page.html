@@ -1,0 +1,65 @@
+<ion-content class="explore-page">
+
+  <div class="explore-container">
+
+    <div class="explore-header-row">
+      <div class="explore-header">
+        <h2>Explorar Países</h2>
+        <p>Descubre tu próximo destino.</p>
+      </div>
+      <ion-button fill="clear" class="theme-toggle" (click)="toggleTheme()">
+        <ion-icon [name]="isDark ? 'sunny' : 'moon'"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="search-wrapper">
+      <div class="search-box">
+        <ion-icon name="search" class="search-icon"></ion-icon>
+        <input
+          class="search-native"
+          type="text"
+          placeholder="Buscar por nombre..."
+          [(ngModel)]="searchText"
+          (ngModelChange)="onSearch()" />
+      </div>
+    </div>
+
+    <div class="chips">
+      <button
+        *ngFor="let chip of chips"
+        class="chip"
+        [class.chip-active]="selectedContinent === chip.value"
+        (click)="selectContinent(chip.value)">
+        {{ chip.label }}
+      </button>
+    </div>
+
+    <div class="cards-grid">
+      <article
+        class="country-card"
+        *ngFor="let country of filteredCountries">
+
+        <div class="card-left">
+          <div class="flag-wrapper">
+            <img class="flag-img" [src]="country.flag" [alt]="country.name" />
+          </div>
+          <div class="card-info">
+            <h3>{{ country.name }}</h3>
+            <p>{{ country.capital }}</p>
+          </div>
+        </div>
+
+        <button class="favorite-btn" (click)="toggleFavorite(country, $event)" [class.active]="country.favorite">
+          <ion-icon [name]="country.favorite ? 'heart' : 'heart-outline'"></ion-icon>
+        </button>
+      </article>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredCountries.length === 0">
+      <ion-icon name="search-outline" class="empty-icon"></ion-icon>
+      <p>No se encontraron destinos.</p>
+    </div>
+
+  </div>
+
+</ion-content>

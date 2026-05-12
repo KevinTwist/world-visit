@@ -1,0 +1,119 @@
+<ion-header>
+  <ion-toolbar class="detail-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1" text="" icon="arrow-back-outline"></ion-back-button>
+    </ion-buttons>
+    <ion-title>WorldVisit</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleFavorite()">
+        <ion-icon [name]="country.favorite ? 'heart' : 'heart-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detail-page">
+
+  <div class="detail-container">
+
+    <div class="hero-image">
+      <img [src]="country.flag" [alt]="country.name" />
+    </div>
+
+    <div class="country-header">
+      <h1>{{ country.name }}</h1>
+      <p>{{ country.officialName }}</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">
+          <ion-icon name="location"></ion-icon>
+        </div>
+        <div class="info-content">
+          <span class="info-label">Capital</span>
+          <span class="info-value">{{ country.capital }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">
+          <ion-icon name="globe"></ion-icon>
+        </div>
+        <div class="info-content">
+          <span class="info-label">Región</span>
+          <span class="info-value">{{ country.region }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">
+          <ion-icon name="people"></ion-icon>
+        </div>
+        <div class="info-content">
+          <span class="info-label">Población</span>
+          <span class="info-value">{{ country.population }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">
+          <ion-icon name="chatbubble-ellipses"></ion-icon>
+        </div>
+        <div class="info-content">
+          <span class="info-label">Idioma</span>
+          <span class="info-value">{{ country.language }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">
+          <ion-icon name="cash"></ion-icon>
+        </div>
+        <div class="info-content">
+          <span class="info-label">Moneda</span>
+          <span class="info-value">{{ country.currency }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">
+          <ion-icon name="server"></ion-icon>
+        </div>
+        <div class="info-content">
+          <span class="info-label">Dominio</span>
+          <span class="info-value">{{ country.domain }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">
+          <ion-icon name="time"></ion-icon>
+        </div>
+        <div class="info-content">
+          <span class="info-label">Zona Horaria</span>
+          <span class="info-value">{{ country.timezone }}</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="facts-section">
+      <h2>Datos curiosos</h2>
+      <div class="facts-card">
+        <ul>
+          <li *ngFor="let fact of country.facts">
+            <ion-icon name="checkmark-circle"></ion-icon>
+            <span>{{ fact }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <ion-button class="fab-action" expand="block" (click)="toggleFavorite()">
+    <ion-icon [name]="country.favorite ? 'heart' : 'heart-outline'" slot="start"></ion-icon>
+    {{ country.favorite ? 'Quitar de favoritos' : 'Marcar como favorito' }}
+  </ion-button>
+
+</ion-content>

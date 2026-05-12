@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true" class="profile-page">
+
+  <div class="profile-container">
+
+    <div class="profile-header">
+      <div class="avatar">
+        <ion-icon name="person"></ion-icon>
+      </div>
+      <h1>Nombre Usuario</h1>
+      <p>@usuario</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-value">12</span>
+        <span class="stat-label">Favoritos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">5</span>
+        <span class="stat-label">Viajes</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">8</span>
+        <span class="stat-label">Logros</span>
+      </div>
+    </div>
+
+    <ion-list class="menu-list" lines="none">
+      <ion-item class="menu-item">
+        <ion-icon name="settings-outline" slot="start"></ion-icon>
+        <ion-label>Configuración</ion-label>
+        <ion-icon name="chevron-forward" slot="end"></ion-icon>
+      </ion-item>
+      <ion-item class="menu-item">
+        <ion-icon name="notifications-outline" slot="start"></ion-icon>
+        <ion-label>Notificaciones</ion-label>
+        <ion-icon name="chevron-forward" slot="end"></ion-icon>
+      </ion-item>
+      <ion-item class="menu-item">
+        <ion-icon name="help-circle-outline" slot="start"></ion-icon>
+        <ion-label>Ayuda</ion-label>
+        <ion-icon name="chevron-forward" slot="end"></ion-icon>
+      </ion-item>
+      <ion-item class="menu-item">
+        <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+        <ion-label>Acerca de</ion-label>
+        <ion-icon name="chevron-forward" slot="end"></ion-icon>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" fill="outline" class="logout-btn" (click)="logout()">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Cerrar sesión
+    </ion-button>
+
+    <ion-button fill="clear" class="theme-toggle" (click)="toggleTheme()">
+      <ion-icon [name]="isDark ? 'sunny' : 'moon'"></ion-icon>
+    </ion-button>
+
+  </div>
+
+</ion-content>
